@@ -1,0 +1,21 @@
+Package: papilot-desktop
+Version: 0.14.1
+License: MIT
+Vendor: Cui Chen <i@cuichen.cc>
+Architecture: amd64
+Maintainer: Cui Chen <i@cuichen.cc>
+Installed-Size: 664936
+Depends: libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, xdg-utils, libatspi2.0-0, libuuid1, libsecret-1-0, libasound2, libgbm1, git
+Provides: papilot
+Recommends: libappindicator3-1
+Section: default
+Priority: optional
+Homepage: https://papilot.ai
+Description: A workspace for your papers
+  A Cursor-like workspace for your papers: annotate and review PDFs directly without ever touching LaTeX.
+Filename: pool/main/p/papilot-desktop/Papilot-0.14.1-linux-amd64.deb
+Size: 185203756
+MD5sum: e7204b7cef3f58567cfdb293dbb57eeb
+SHA1: 9fd2db0e53a5c5f320551b2912ca38fdc6875a2c
+SHA256: e3761704ab3e254d96dafecbce47a36ea9b688e07054db44aa5727cb702703dc
+SHA512: 632e70e9f6710fb2ef439c9346132a366b1788d0971b5d99e13be01a69c159dbc9667f801f28e329494e761b580f682a25d900e28f53ab8c8c46c6f7099efa52

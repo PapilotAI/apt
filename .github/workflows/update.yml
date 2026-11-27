@@ -1,0 +1,183 @@
+name: Sync Papilot APT repository
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Stable release tag (e.g. v0.14.1). Leave empty for latest.
+        type: string
+        required: false
+  repository_dispatch:
+    types: [papilot-release]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-apt-repo
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      APT_GPG_FINGERPRINT: ${{ vars.APT_GPG_FINGERPRINT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check latest stable release and update APT metadata
+        id: update
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
+          INPUT_TAG: ${{ inputs.tag || github.event.client_payload.tag }}
+        run: |
+          tag="$INPUT_TAG"
+          if [[ -z "$tag" ]]; then
+            tag="$(gh api repos/PapilotAI/papilot/releases/latest --jq .tag_name)"
+          fi
+          [[ "$tag" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          version="${tag#v}"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+          gh release view "$tag" --repo PapilotAI/papilot \
+            --json tagName,isDraft,isPrerelease,publishedAt,assets > "$RUNNER_TEMP/release.json"
+          gh release download "$tag" --repo PapilotAI/papilot \
+            --pattern desktop.json --dir "$RUNNER_TEMP"
+
+          status="$(node - "$tag" "$RUNNER_TEMP/release.json" "$RUNNER_TEMP/desktop.json" metadata/packages.json <<'NODE'
+          import fs from 'node:fs';
+          import { createHash } from 'node:crypto';
+
+          const [tag, releasePath, manifestPath, packagesPath] = process.argv.slice(2);
+          const version = tag.slice(1);
+          const release = JSON.parse(fs.readFileSync(releasePath, 'utf8'));
+          const manifestBuf = fs.readFileSync(manifestPath);
+          if (release.tagName !== tag || release.isDraft !== false || release.isPrerelease !== false || !release.publishedAt) {
+            throw new Error(`Release ${tag} is not a published stable release.`);
+          }
+          const digestOf = (name) => {
+            const a = release.assets?.find((x) => x.name === name && x.state === 'uploaded');
+            if (!a || a.size <= 0 || !/^sha256:[a-f0-9]{64}$/.test(a.digest)) {
+              throw new Error(`Missing or incomplete asset ${name}.`);
+            }
+            return a.digest.slice('sha256:'.length);
+          };
+          if (createHash('sha256').update(manifestBuf).digest('hex') !== digestOf('desktop.json') ||
+              JSON.parse(manifestBuf.toString()).version !== version) {
+            throw new Error('desktop.json does not match the release.');
+          }
+          const debSha = digestOf(`Papilot-${version}-linux-amd64.deb`);
+          const existing = JSON.parse(fs.readFileSync(packagesPath, 'utf8'));
+          const cmp = (a, b) => {
+            const pa = a.split('.').map(Number), pb = b.split('.').map(Number);
+            for (let i = 0; i < 3; i++) if (pa[i] !== pb[i]) return pa[i] - pb[i];
+            return 0;
+          };
+          const same = existing.find((x) => x.version === version);
+          if (same) {
+            if (same.sha256 !== debSha) {
+              throw new Error(`APT metadata already has ${version} with a different checksum.`);
+            }
+            console.log('current');
+            process.exit(0);
+          }
+          if (existing.some((x) => cmp(x.version, version) > 0)) {
+            console.log('older');
+            process.exit(0);
+          }
+          console.log(`add:${debSha}`);
+          NODE
+          )"
+
+          if [[ "$status" == "current" || "$status" == "older" ]]; then
+            echo "APT repository status for $version: $status"
+            exit 0
+          fi
+
+          expected_sha="${status#add:}"
+          deb="Papilot-${version}-linux-amd64.deb"
+          gh release download "$tag" --repo PapilotAI/papilot --pattern "$deb" --dir "$RUNNER_TEMP"
+          actual_sha="$(sha256sum "$RUNNER_TEMP/$deb" | awk '{print $1}')"
+          test "$actual_sha" = "$expected_sha"
+          test "$(dpkg-deb -f "$RUNNER_TEMP/$deb" Package)" = "papilot-desktop"
+          test "$(dpkg-deb -f "$RUNNER_TEMP/$deb" Architecture)" = "amd64"
+          test "$(dpkg-deb -f "$RUNNER_TEMP/$deb" Version)" = "$version"
+          dpkg-deb -f "$RUNNER_TEMP/$deb" Provides | grep -qw 'papilot'
+
+          node - "$version" "$RUNNER_TEMP/$deb" metadata/packages.json <<'NODE'
+          import fs from 'node:fs';
+          import { createHash } from 'node:crypto';
+          import { execFileSync } from 'node:child_process';
+
+          const [version, debPath, packagesPath] = process.argv.slice(2);
+          const buf = fs.readFileSync(debPath);
+          const h = (algo) => createHash(algo).update(buf).digest('hex');
+          const control = execFileSync('dpkg-deb', ['-f', debPath], { encoding: 'utf8' }).trimEnd();
+          const entries = JSON.parse(fs.readFileSync(packagesPath, 'utf8'));
+          entries.push({
+            version,
+            filename: `pool/main/p/papilot-desktop/Papilot-${version}-linux-amd64.deb`,
+            size: buf.length,
+            md5: h('md5'),
+            sha1: h('sha1'),
+            sha256: h('sha256'),
+            sha512: h('sha512'),
+            control,
+          });
+          fs.writeFileSync(packagesPath, JSON.stringify(entries, null, 2) + '\n');
+          NODE
+
+          gpghome="$(mktemp -d)"
+          trap 'rm -rf "$gpghome"' EXIT
+          chmod 700 "$gpghome"
+          printf '%s\n' "$APT_GPG_PRIVATE_KEY" | gpg --homedir "$gpghome" --batch --import
+          unset APT_GPG_PRIVATE_KEY
+          APT_GNUPGHOME="$gpghome" node scripts/build-repo.mjs .
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Verify signed APT metadata locally with apt-get
+        run: |
+          gpg --batch --with-colons --show-keys gpg.key | awk -F: '$1 == "fpr" { print $10; exit }' | grep -qx "$APT_GPG_FINGERPRINT"
+          gpg --batch --dearmor --output "$RUNNER_TEMP/papilot.gpg" gpg.key
+          echo "deb [arch=amd64 signed-by=$RUNNER_TEMP/papilot.gpg,$APT_GPG_FINGERPRINT] file:$PWD stable main" > "$RUNNER_TEMP/papilot.list"
+          apt_source=(-o "Dir::Etc::sourcelist=$RUNNER_TEMP/papilot.list" -o 'Dir::Etc::sourceparts=-')
+          sudo apt-get "${apt_source[@]}" -o APT::Update::Error-Mode=any update
+          candidate="$(apt-cache "${apt_source[@]}" policy papilot-desktop | awk '$1 == "Candidate:" { print $2 }')"
+          test -n "$candidate"
+          dpkg --compare-versions "$candidate" ge "${{ steps.update.outputs.version }}"
+          echo "Verified local signed APT metadata; candidate=$candidate"
+      - name: Commit and push updated APT metadata
+        if: steps.update.outputs.changed == 'true'
+        run: |
+          git config user.name "papilot-release-bot"
+          git config user.email "bot@papilot.ai"
+          git add metadata/packages.json dists/
+          git commit -m "Publish Papilot ${{ steps.update.outputs.version }} to APT repository"
+          git push origin HEAD:main
+      - name: Verify published HTTPS APT index
+        if: steps.update.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        run: |
+          base="https://papilotai.github.io/apt"
+          for attempt in {1..12}; do
+            if curl -fsS "$base/gpg.key" -o "$RUNNER_TEMP/live.key"; then
+              fpr="$(gpg --batch --with-colons --show-keys "$RUNNER_TEMP/live.key" | awk -F: '$1 == "fpr" { print $10; exit }')"
+              if [[ "$fpr" == "$APT_GPG_FINGERPRINT" ]]; then
+                gpg --batch --yes --dearmor --output "$RUNNER_TEMP/live.gpg" "$RUNNER_TEMP/live.key"
+                echo "deb [arch=amd64 signed-by=$RUNNER_TEMP/live.gpg,$APT_GPG_FINGERPRINT] $base stable main" > "$RUNNER_TEMP/live.list"
+                apt_source=(-o "Dir::Etc::sourcelist=$RUNNER_TEMP/live.list" -o 'Dir::Etc::sourceparts=-')
+                if sudo apt-get "${apt_source[@]}" -o APT::Update::Error-Mode=any update; then
+                  candidate="$(apt-cache "${apt_source[@]}" policy papilot-desktop | awk '$1 == "Candidate:" { print $2 }')"
+                  if dpkg --compare-versions "$candidate" ge "${{ steps.update.outputs.version }}"; then
+                    echo "Verified live HTTPS APT metadata at $base; candidate=$candidate"
+                    exit 0
+                  fi
+                fi
+              fi
+            fi
+            sleep 10
+          done
+          exit 1

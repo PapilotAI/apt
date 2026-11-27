@@ -1,0 +1,12 @@
+[
+  {
+    "version": "0.14.1",
+    "filename": "pool/main/p/papilot-desktop/Papilot-0.14.1-linux-amd64.deb",
+    "size": 185203756,
+    "md5": "e7204b7cef3f58567cfdb293dbb57eeb",
+    "sha1": "9fd2db0e53a5c5f320551b2912ca38fdc6875a2c",
+    "sha256": "e3761704ab3e254d96dafecbce47a36ea9b688e07054db44aa5727cb702703dc",
+    "sha512": "632e70e9f6710fb2ef439c9346132a366b1788d0971b5d99e13be01a69c159dbc9667f801f28e329494e761b580f682a25d900e28f53ab8c8c46c6f7099efa52",
+    "control": "Package: papilot-desktop\nVersion: 0.14.1\nLicense: MIT\nVendor: Cui Chen <i@cuichen.cc>\nArchitecture: amd64\nMaintainer: Cui Chen <i@cuichen.cc>\nInstalled-Size: 664936\nDepends: libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, xdg-utils, libatspi2.0-0, libuuid1, libsecret-1-0, libasound2, libgbm1, git\nProvides: papilot\nRecommends: libappindicator3-1\nSection: default\nPriority: optional\nHomepage: https://papilot.ai\nDescription: A workspace for your papers\n  A Cursor-like workspace for your papers: annotate and review PDFs directly without ever touching LaTeX."
+  }
+]

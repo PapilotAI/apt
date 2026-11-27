@@ -1,0 +1,39 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Origin: Papilot
+Label: Papilot
+Suite: stable
+Codename: stable
+Architectures: amd64
+Components: main
+Acquire-By-Hash: yes
+Date: Fri, 27 Nov 2026 09:18:12 UTC
+MD5Sum:
+ 99002ef9fa0c82775ef79ccfea57a3a4              946 main/binary-amd64/Packages
+ 9b861204cf14a3150c62adf414f23297              622 main/binary-amd64/Packages.gz
+SHA1:
+ 3929b2fd3ca4dc338c3ad754089fa4c510ab5a5f              946 main/binary-amd64/Packages
+ 366733b9e2595a2c9931cef749b0e50e0dbb16f7              622 main/binary-amd64/Packages.gz
+SHA256:
+ f2bbe2844fac9694d1cff4981bfb207b431302edc45a53e5c9318a38be53b447              946 main/binary-amd64/Packages
+ 3a2f1fb045b99e1bca2a8ba56a4ed964e555d53167ca27c9cbdaccafd06ce9b1              622 main/binary-amd64/Packages.gz
+SHA512:
+ 5880683228e049b0e7065e2b2f68071fecf9a42599ccbf5d815c116fe235cf0ec6f773f880753cda6e4f500d4fd65b211f4729aea4a1f5b43e6caf8f4a8ea377              946 main/binary-amd64/Packages
+ a4a5e9ea92b11ccc66103b56222147531ebbf2655cfb6e24ac38954b301d727e473f6cf755e8d86438782946970395fe47139d334d19f1a15c9cf9a7de71914c              622 main/binary-amd64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCAAdFiEEiAE3rPSNToynjOmFeoXntt2ZDVEFAmsJStQACgkQeoXntt2Z
+DVFQPQ/9Fg4+TuXEV+pVZiYmuy9aRc5jOv4Vbs52Q1Gpy5fJ4+WPMbtDHqRLRPYm
+1nasqPzBwVi8eHj8ITt2pNr3dCJyG/xYCzp3e3gyfvrz1wVsxRh+Kg/edUqpt8Ed
+bv7aJxbOQg0N1xtEJ9ZOqdfxX2QtB14sC+KI1Y6HVw6XLFgcZ9fwvD6DPRfAphYj
+njdLLjU6VAh5clk+Mp+cFCfJ5g/iPp2Qa9TBkbDu6aXYtFllFkbsIuMX+Ty9a2Zx
+/dIB4xe/ttbNYiWp6LoGExX5/NUW16if8GRjZXjw5w43ATafBJtojFfoC6AqchLX
+TKg9eHj7TYODuPudTz+9N0VCfik8rE8vXwZqSwn27z+zK8uDrtCnmBRUsD/WGA0v
+lRXLte13GD0Y4sqB+MIafif9Tg8FT6VpiWxeJSofDK1kaftNtTWHqpJQXfF1Jd1Z
+s5Z6wTgWmFQhscD/taglBW7PKDZfgUsZFq8lKDRld1qMPndjVgjyDasyvBV9rX6C
+Fa8sTC2x/B2HoIEiW6o17eFrHKAK6SBzGEsVbqQf3GRsIRWSGYXiocsvHj5dS69k
+boq7pE6B4PkdfyXSssbS1Z3uzsezy/w4COVRlJR3JDFH1FTZyO3qLAiQpRbrX54K
+m6F6npXqFJRwzfK1aODI/SyUnx3PCEpkZfJsvF8Kpgd+JmRBSqE=
+=EQnP
+-----END PGP SIGNATURE-----
