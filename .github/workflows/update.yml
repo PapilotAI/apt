@@ -142,8 +142,8 @@ jobs:
       - name: Verify signed APT metadata locally with apt-get
         run: |
           gpg --batch --with-colons --show-keys gpg.key | awk -F: '$1 == "fpr" { print $10; exit }' | grep -qx "$APT_GPG_FINGERPRINT"
-          gpg --batch --dearmor --output "$RUNNER_TEMP/papilot.gpg" gpg.key
-          echo "deb [arch=amd64 signed-by=$RUNNER_TEMP/papilot.gpg,$APT_GPG_FINGERPRINT] file:$PWD stable main" > "$RUNNER_TEMP/papilot.list"
+          gpg --batch --yes --dearmor --output /tmp/papilot-verify.gpg gpg.key && chmod 644 /tmp/papilot-verify.gpg
+          echo "deb [arch=amd64 signed-by=/tmp/papilot-verify.gpg] file:$PWD stable main" > "$RUNNER_TEMP/papilot.list"
           apt_source=(-o "Dir::Etc::sourcelist=$RUNNER_TEMP/papilot.list" -o 'Dir::Etc::sourceparts=-')
           sudo apt-get "${apt_source[@]}" -o APT::Update::Error-Mode=any update
           candidate="$(apt-cache "${apt_source[@]}" policy papilot-desktop | awk '$1 == "Candidate:" { print $2 }')"
@@ -166,8 +166,8 @@ jobs:
             if curl -fsS "$base/gpg.key" -o "$RUNNER_TEMP/live.key"; then
               fpr="$(gpg --batch --with-colons --show-keys "$RUNNER_TEMP/live.key" | awk -F: '$1 == "fpr" { print $10; exit }')"
               if [[ "$fpr" == "$APT_GPG_FINGERPRINT" ]]; then
-                gpg --batch --yes --dearmor --output "$RUNNER_TEMP/live.gpg" "$RUNNER_TEMP/live.key"
-                echo "deb [arch=amd64 signed-by=$RUNNER_TEMP/live.gpg,$APT_GPG_FINGERPRINT] $base stable main" > "$RUNNER_TEMP/live.list"
+                gpg --batch --yes --dearmor --output /tmp/papilot-live.gpg "$RUNNER_TEMP/live.key" && chmod 644 /tmp/papilot-live.gpg
+                echo "deb [arch=amd64 signed-by=/tmp/papilot-live.gpg] $base stable main" > "$RUNNER_TEMP/live.list"
                 apt_source=(-o "Dir::Etc::sourcelist=$RUNNER_TEMP/live.list" -o 'Dir::Etc::sourceparts=-')
                 if sudo apt-get "${apt_source[@]}" -o APT::Update::Error-Mode=any update; then
                   candidate="$(apt-cache "${apt_source[@]}" policy papilot-desktop | awk '$1 == "Candidate:" { print $2 }')"
