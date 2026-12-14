@@ -5,16 +5,16 @@ Codename: stable
 Architectures: amd64
 Components: main
 Acquire-By-Hash: yes
-Date: Thu, 10 Dec 2026 04:39:46 UTC
+Date: Mon, 14 Dec 2026 12:37:54 UTC
 MD5Sum:
- 8d41cfb35cbe04d2ed72b8d7dc4c9dab             2840 main/binary-amd64/Packages
- de6d92538edea318c9d1a6e5b82b6cda             1010 main/binary-amd64/Packages.gz
+ 1e180f2723556c4e31c48435ab7a5994             3787 main/binary-amd64/Packages
+ c02350d16873f69f74c381f7f458245a             1194 main/binary-amd64/Packages.gz
 SHA1:
- 94fcc63a9c16b886992e9a86b12d0402f8843e0f             2840 main/binary-amd64/Packages
- cc083758137ac31cf31caacb49900b80c198b439             1010 main/binary-amd64/Packages.gz
+ 3ccd6af41614f253a77decb37b2184bcbb8db20d             3787 main/binary-amd64/Packages
+ d44bba21f8c80e50cad41fb2844d7ad38e1f5b57             1194 main/binary-amd64/Packages.gz
 SHA256:
- 7ee2447aa2a1dac9f304c8f9a4ecddc481f4029bb7d116be88edf036f4d0a79c             2840 main/binary-amd64/Packages
- 45e3af05630b0542af0b427aab59824d36fa83051dad778481e9c415fc04ac7c             1010 main/binary-amd64/Packages.gz
+ 5c0406a0fac8fcb2e4aec40eff66e61159eb2d245fd755f10bf4945712ae8e9d             3787 main/binary-amd64/Packages
+ ecbebba0d3a17b2fb61e1c223f70d60924acfc360a7c6b1bf000913fe147bb4b             1194 main/binary-amd64/Packages.gz
 SHA512:
- 96f4264febc2112430bf924463a1ace0915cd6e44bec953d831125a2f9d4bec153f29fa85e4a007bec694c009ea5acf5ea956761bc5b67d07f505389ae6f3685             2840 main/binary-amd64/Packages
- 5fa66f2135abc90766795f3657a7aaf1691ac185545a604641049cabfc2e24f486b0dafa80805e49d3fc704ba487f90cae9b21603755c8d4ec81b52bf1ab4458             1010 main/binary-amd64/Packages.gz
+ 85bab64542595c87f190f155e9db5abeab9f636a1158f1a084b8353a8ba64e811b0c14b9deff6c90764c0f1d767272ee5583a1c8de2734ff3cebd1d2d9423fa2             3787 main/binary-amd64/Packages
+ 7f37256fcb54299f2735583f36fd567dfde6a682ad2b7f48dfd788b117b19665e737c4d28d9a73931d5afa7920b21f9c92afc2c5060cd5735eb934f035e9bd96             1194 main/binary-amd64/Packages.gz
