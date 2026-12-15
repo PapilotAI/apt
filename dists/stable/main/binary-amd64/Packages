@@ -85,3 +85,25 @@ MD5sum: 9152549249b37044012faee3bebd0937
 SHA1: 8fd0871792554fa7a49b2e22442f454bf9aa32b3
 SHA256: a8c302876dd0655ed0b8f31fbad69120b48d5a17504c89e78d6620929a8b7794
 SHA512: 3534d5905066a0fa65d2bc671fee8493977f5cdcba88f81701541a3bafad6c4e915d4d6ae0c9c21c5bf82f77d6878a725f0faf7dfa7beb9847c60f76c47fbf8f
+
+Package: papilot-desktop
+Version: 0.17.2
+License: MIT
+Vendor: Cui Chen <i@cuichen.cc>
+Architecture: amd64
+Maintainer: Cui Chen <i@cuichen.cc>
+Installed-Size: 746546
+Depends: libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, xdg-utils, libatspi2.0-0, libuuid1, libsecret-1-0, libasound2, libgbm1, git
+Provides: papilot
+Recommends: libappindicator3-1
+Section: default
+Priority: optional
+Homepage: https://papilot.ai
+Description: A workspace for your papers
+  A Cursor-like workspace for your papers: annotate and review PDFs directly without ever touching LaTeX.
+Filename: pool/main/p/papilot-desktop/Papilot-0.17.2-linux-amd64.deb
+Size: 206721164
+MD5sum: 20208dfe8b4bdd67de063251e16a4c4f
+SHA1: 1cf31b2cee50a5f672e3378a1a1a8366a082998a
+SHA256: 6d1b4f04dae0fdf80d1b4d667bfb93b6c486302b17bf73caa01cc145a0b04e69
+SHA512: be53527dc2dee292428df57ea9a807462347f8f4d531c2e3bd4e431675febecbff9538a033d1a0c277d1ac663db13e41b73ec50740144369ad86d8ac44701d2f
