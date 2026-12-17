@@ -48,5 +48,15 @@
     "sha256": "6d1b4f04dae0fdf80d1b4d667bfb93b6c486302b17bf73caa01cc145a0b04e69",
     "sha512": "be53527dc2dee292428df57ea9a807462347f8f4d531c2e3bd4e431675febecbff9538a033d1a0c277d1ac663db13e41b73ec50740144369ad86d8ac44701d2f",
     "control": "Package: papilot-desktop\nVersion: 0.17.2\nLicense: MIT\nVendor: Cui Chen <i@cuichen.cc>\nArchitecture: amd64\nMaintainer: Cui Chen <i@cuichen.cc>\nInstalled-Size: 746546\nDepends: libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, xdg-utils, libatspi2.0-0, libuuid1, libsecret-1-0, libasound2, libgbm1, git\nProvides: papilot\nRecommends: libappindicator3-1\nSection: default\nPriority: optional\nHomepage: https://papilot.ai\nDescription: A workspace for your papers\n  A Cursor-like workspace for your papers: annotate and review PDFs directly without ever touching LaTeX."
+  },
+  {
+    "version": "0.18.0",
+    "filename": "pool/main/p/papilot-desktop/Papilot-0.18.0-linux-amd64.deb",
+    "size": 207316548,
+    "md5": "4b255f89a72f328906455d92227e22e3",
+    "sha1": "6d6b1e46c948d4b2d4fa251518fc5d9a45c482e2",
+    "sha256": "165e168ccdf592f543e2b5443fbed97035c5babf8c6ab7f2719aa87086e630dd",
+    "sha512": "950cbc53d4b0691c2c6e788be4f4a31769d600984f2ae2ff8386d14619482d63ff5615fa87f8678d341a3397a29c3ace202419ac6d9c642315abcfc0082cd7e2",
+    "control": "Package: papilot-desktop\nVersion: 0.18.0\nLicense: MIT\nVendor: Cui Chen <i@cuichen.cc>\nArchitecture: amd64\nMaintainer: Cui Chen <i@cuichen.cc>\nInstalled-Size: 748022\nDepends: libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, xdg-utils, libatspi2.0-0, libuuid1, libsecret-1-0, libasound2, libgbm1, git\nProvides: papilot\nRecommends: libappindicator3-1\nSection: default\nPriority: optional\nHomepage: https://papilot.ai\nDescription: A workspace for your papers\n  A Cursor-like workspace for your papers: annotate and review PDFs directly without ever touching LaTeX."
   }
 ]
